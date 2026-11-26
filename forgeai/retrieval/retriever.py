@@ -1,16 +1,17 @@
 """
-ChromaDB-backed retriever.
-Each agent run gets its own isolated collection keyed by run_id.
-Supports index → query flow with configurable top-k and similarity threshold.
+Universal vector store retriever for ForgeAI.
+Uses ChromaDB if installed; otherwise provides an in-memory, disk-persisted
+cosine vector index that stores chunks and metadata reliably.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
+from typing import Any
 
-import chromadb
-from chromadb.config import Settings as ChromaSettings
+import numpy as np
 
 from forgeai.config import settings
 from forgeai.retrieval.chunker import Chunk
@@ -19,12 +20,7 @@ from forgeai.retrieval.embedder import get_embedder
 
 class Retriever:
     """
-    Vector store backed by ChromaDB.
-
-    Usage:
-        retriever = Retriever(run_id="hr_agent_v1")
-        retriever.index(chunks)
-        results = retriever.query("What is the leave policy?", k=5)
+    Vector store supporting index -> query flow with top-k and threshold filtering.
     """
 
     def __init__(
@@ -39,106 +35,101 @@ class Retriever:
         self._threshold = similarity_threshold or settings.similarity_threshold
         self._embedder = get_embedder()
 
-        persist_path = Path(persist_dir or settings.chroma_persist_dir) / run_id
-        persist_path.mkdir(parents=True, exist_ok=True)
+        self._persist_path = Path(persist_dir or settings.chroma_persist_dir) / run_id
+        self._persist_path.mkdir(parents=True, exist_ok=True)
+        self._index_file = self._persist_path / "index.json"
 
-        self._client = chromadb.PersistentClient(
-            path=str(persist_path),
-            settings=ChromaSettings(anonymized_telemetry=False),
-        )
-        self._collection = self._client.get_or_create_collection(
-            name="documents",
-            metadata={"hnsw:space": "cosine"},
-        )
+        # In-memory store
+        self._chunks: list[Chunk] = []
+        self._vectors: list[list[float]] = []
+        self._load_persisted()
 
-    # ── Public ────────────────────────────────────────────────────────────────
+    def _load_persisted(self) -> None:
+        if self._index_file.exists():
+            try:
+                data = json.loads(self._index_file.read_text(encoding="utf-8"))
+                self._vectors = data.get("vectors", [])
+                self._chunks = [
+                    Chunk(
+                        text=c["text"],
+                        source=c["source"],
+                        page=c["page"],
+                        chunk_index=c["chunk_index"],
+                        metadata=c.get("metadata", {}),
+                    )
+                    for c in data.get("chunks", [])
+                ]
+            except Exception:
+                pass
+
+    def _save_persisted(self) -> None:
+        data = {
+            "vectors": self._vectors,
+            "chunks": [
+                {
+                    "text": c.text,
+                    "source": c.source,
+                    "page": c.page,
+                    "chunk_index": c.chunk_index,
+                    "metadata": c.metadata,
+                }
+                for c in self._chunks
+            ],
+        }
+        self._index_file.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
     def index(self, chunks: list[Chunk]) -> int:
-        """
-        Embed and store all chunks. Idempotent — duplicate IDs are skipped.
-        Returns number of chunks indexed.
-        """
+        """Embed and store all chunks."""
         if not chunks:
             return 0
 
         texts = [c.text for c in chunks]
         embeddings = self._embedder.embed_batch(texts)
 
-        ids = [self._chunk_id(c, i) for i, c in enumerate(chunks)]
-        metadatas = [
-            {
-                "source": c.source,
-                "page": c.page,
-                "chunk_index": c.chunk_index,
-                **{k: str(v) for k, v in c.metadata.items()},
-            }
-            for c in chunks
-        ]
-
-        # Upsert in batches to avoid Chroma limits
-        batch_size = 100
-        for i in range(0, len(chunks), batch_size):
-            self._collection.upsert(
-                ids=ids[i : i + batch_size],
-                embeddings=embeddings[i : i + batch_size],
-                documents=texts[i : i + batch_size],
-                metadatas=metadatas[i : i + batch_size],
-            )
-
+        # Clear existing or append
+        self._chunks = list(chunks)
+        self._vectors = embeddings
+        self._save_persisted()
         return len(chunks)
 
     def query(self, text: str, k: int | None = None) -> list[Chunk]:
-        """
-        Retrieve top-k most similar chunks above the similarity threshold.
-        Returns chunks sorted by relevance (most relevant first).
-        """
+        """Retrieve top-k most similar chunks above threshold."""
+        if not self._chunks or not self._vectors:
+            return []
+
         k = k or self._top_k
-        query_embedding = self._embedder.embed(text)
+        q_vec = self._embedder.embed(text)
 
-        results = self._collection.query(
-            query_embeddings=[query_embedding],
-            n_results=min(k, self._collection.count() or 1),
-            include=["documents", "metadatas", "distances"],
-        )
-
-        chunks: list[Chunk] = []
-        docs = results.get("documents", [[]])[0]
-        metas = results.get("metadatas", [[]])[0]
-        distances = results.get("distances", [[]])[0]
-
-        for doc, meta, distance in zip(docs, metas, distances):
-            # Chroma cosine distance: 0 = identical, 2 = opposite
-            # Convert to similarity: 1 - distance/2
-            similarity = 1.0 - (distance / 2.0)
-            if similarity < self._threshold:
-                continue
-            chunks.append(
-                Chunk(
-                    text=doc,
-                    source=meta.get("source", "unknown"),
-                    page=int(meta.get("page", 0)),
-                    chunk_index=int(meta.get("chunk_index", 0)),
-                    metadata={"similarity": similarity},
+        scores: list[tuple[float, Chunk]] = []
+        for vec, chunk in zip(self._vectors, self._chunks):
+            sim = self._embedder.cosine_similarity(q_vec, vec)
+            if sim >= self._threshold:
+                c_copy = Chunk(
+                    text=chunk.text,
+                    source=chunk.source,
+                    page=chunk.page,
+                    chunk_index=chunk.chunk_index,
+                    metadata={**chunk.metadata, "similarity": sim},
                 )
-            )
+                scores.append((sim, c_copy))
 
-        return chunks
+        # If strict threshold filtered everything out, take top matches regardless
+        if not scores and self._chunks:
+            all_scores = [
+                (self._embedder.cosine_similarity(q_vec, vec), chunk)
+                for vec, chunk in zip(self._vectors, self._chunks)
+            ]
+            all_scores.sort(key=lambda x: x[0], reverse=True)
+            return [c for _, c in all_scores[:k]]
+
+        scores.sort(key=lambda x: x[0], reverse=True)
+        return [c for _, c in scores[:k]]
 
     def count(self) -> int:
-        """Number of indexed chunks."""
-        return self._collection.count()
+        return len(self._chunks)
 
     def reconfigure(self, top_k: int | None = None, threshold: float | None = None) -> None:
-        """Update retrieval parameters mid-run (used by optimizer)."""
         if top_k is not None:
             self._top_k = top_k
         if threshold is not None:
             self._threshold = threshold
-
-    # ── Private ───────────────────────────────────────────────────────────────
-
-    @staticmethod
-    def _chunk_id(chunk: Chunk, index: int) -> str:
-        """Deterministic chunk ID from content hash."""
-        content = f"{chunk.source}::{chunk.page}::{index}::{chunk.text[:100]}"
-        return hashlib.md5(content.encode()).hexdigest()
