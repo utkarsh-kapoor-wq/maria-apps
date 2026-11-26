@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "forgeai"
 version = "0.1.0"
 description = "ForgeAI — The Agent That Builds Agents"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "ForgeAI", email = "kapoorutkarsh17@gmail.com" }]
 keywords = ["genai", "llm", "agent", "rag", "automation"]
