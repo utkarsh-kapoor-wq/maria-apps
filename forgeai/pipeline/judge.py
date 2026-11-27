@@ -262,7 +262,8 @@ class Judge:
 
         overlap = meaningful_tokens & chunk_tokens
         ratio = len(overlap) / len(meaningful_tokens)
-        return ratio >= self.GROUNDING_THRESHOLD, ratio
+        thresh = self.GROUNDING_THRESHOLD if self else 0.15
+        return ratio >= thresh, ratio
 
     def _check_refusal(self, response: str) -> bool:
         """Deterministic refusal detection: keyword + phrase matching."""
