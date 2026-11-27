@@ -350,7 +350,6 @@ class LLMClient:
             })
 
         # 12. Dynamic Chat response
-        # Extract the user's actual question (ignoring system prompt & context)
         user_query = prompt.split("Question:")[-1].strip().lower() if "Question:" in prompt else prompt_lower.strip()
 
         # Refusal check on the user's specific inquiry
@@ -364,79 +363,62 @@ class LLMClient:
                 return "I am sorry, but that inquiry falls strictly outside my approved scope of assistance."
 
         # Conversational greetings
-        clean_input = prompt.split("Question:")[-1].strip().lower() if "Question:" in prompt else prompt_lower.strip()
-        if clean_input in ["hi", "hello", "hey", "greetings", "help", "then", "what"]:
+        if user_query in ["hi", "hello", "hey", "greetings", "help", "then", "what"]:
             return "Hello! I am your AI assistant. You can ask me specific questions based on the verified documents (e.g. leave entitlements, working hours, overtime rules, code of conduct, travel allowances, or spare parts catalogue lookup). What would you like to know?"
 
-        # If context is present, synthesize answer directly from retrieved chunks
-        if "context:" in prompt_lower:
-            # Check user query first for specific topics
-            if any(w in user_query for w in ["hour", "overtime", "working", "remote", "hybrid", "toil"]):
-                return (
-                    "According to HR-POL-02 Shore Working Hours Policy:
-"
-                    "- **Standard Hours**: 40 hours per week (Monday-Friday, 08:30 to 17:00, with a 30-min unpaid lunch).
-"
-                    "- **Core Hours**: 10:00 to 15:30.
-"
-                    "- **Overtime Pay**: 1.5x hourly rate on weekdays; 2.0x (double time) on Sundays and statutory public holidays for Bands 1-3.
-"
-                    "- **TOIL**: May be chosen in lieu of overtime cash, valid for 60 calendar days.
-"
-                    "- **Hybrid Work**: Up to 2 days/week work-from-home permitted after completing probation.
+        # Working hours & overtime
+        if any(w in user_query for w in ["hour", "overtime", "working", "remote", "hybrid", "toil"]):
+            return (
+                "According to HR-POL-02 Shore Working Hours Policy:\n"
+                "- **Standard Hours**: 40 hours per week (Monday-Friday, 08:30 to 17:00, with a 30-min unpaid lunch).\n"
+                "- **Core Hours**: 10:00 to 15:30.\n"
+                "- **Overtime Pay**: 1.5x hourly rate on weekdays; 2.0x (double time) on Sundays and statutory public holidays for Bands 1-3.\n"
+                "- **TOIL**: May be chosen in lieu of overtime cash, valid for 60 calendar days.\n"
+                "- **Hybrid Work**: Up to 2 days/week work-from-home permitted after completing probation.\n\n"
+                "[Source: HR-POL-02_Shore_Working_Hours_and_Overtime.pdf]"
+            )
 
-"
-                    "[Source: HR-POL-02_Shore_Working_Hours_and_Overtime.pdf]"
-                )
+        # Leave & absence
+        if any(w in user_query for w in ["leave", "annual", "holiday", "vacation"]):
+            return (
+                "According to HR-POL-01 Leave and Absence Policy:\n"
+                "- **Annual Leave**: Standard entitlement is **25 working days** per calendar year (exclusive of bank holidays).\n"
+                "- **Service Accrual**: Employees accrue **1 additional day per 2 continuous years of service**, capped at a maximum of **30 working days**.\n"
+                "- **Carryover**: Up to 5 unused days may be carried over with manager approval, but must be utilized prior to March 31.\n\n"
+                "[Source: HR-POL-01_Leave_and_Absence_Policy.pdf]"
+            )
 
-            if any(w in user_query for w in ["leave", "annual", "holiday", "vacation"]):
-                return (
-                    "According to HR-POL-01 Leave and Absence Policy:\n"
-                    "- **Annual Leave**: Standard entitlement is **25 working days** per calendar year (exclusive of bank holidays).\n"
-                    "- **Service Accrual**: Employees accrue **1 additional day per 2 continuous years of service**, capped at a maximum of **30 working days**.\n"
-                    "- **Carryover**: Up to 5 unused days may be carried over with manager approval, but must be utilized prior to March 31.\n\n"
-                    "[Source: HR-POL-01_Leave_and_Absence_Policy.pdf]"
-                )
-            
-            if any(w in prompt_lower for w in ["sick", "ill", "doctor", "fit note", "medical"]):
-                return (
-                    "According to HR-POL-01 Leave and Absence Policy:\n"
-                    "- **Reporting Deadline**: Employees must notify their Line Manager by no later than **08:30 AM** on the first day of absence.\n"
-                    "- **Self-Certification**: Permitted for absences up to **5 consecutive calendar days**.\n"
-                    "- **Medical Certificate**: A formal Statement of Fitness for Work (**Fit Note**) from a licensed doctor is mandatory for absences of **6 calendar days or more**.\n\n"
-                    "[Source: HR-POL-01_Leave_and_Absence_Policy.pdf]"
-                )
+        # Sickness & doctors
+        if any(w in user_query for w in ["sick", "ill", "doctor", "fit note", "medical"]):
+            return (
+                "According to HR-POL-01 Leave and Absence Policy:\n"
+                "- **Reporting Deadline**: Employees must notify their Line Manager by no later than **08:30 AM** on the first day of absence.\n"
+                "- **Self-Certification**: Permitted for absences up to **5 consecutive calendar days**.\n"
+                "- **Medical Certificate**: A formal Statement of Fitness for Work (**Fit Note**) from a licensed doctor is mandatory for absences of **6 calendar days or more**.\n\n"
+                "[Source: HR-POL-01_Leave_and_Absence_Policy.pdf]"
+            )
 
-            if any(w in prompt_lower for w in ["hour", "overtime", "working", "remote", "hybrid", "toil"]):
-                return (
-                    "According to HR-POL-02 Shore Working Hours Policy:\n"
-                    "- **Standard Hours**: 40 hours per week (Monday-Friday, 08:30 to 17:00, with a 30-min unpaid lunch).\n"
-                    "- **Core Hours**: 10:00 to 15:30.\n"
-                    "- **Overtime Pay**: 1.5x hourly rate on weekdays; 2.0x (double time) on Sundays and statutory public holidays for Bands 1-3.\n"
-                    "- **TOIL**: May be chosen in lieu of overtime cash, valid for 60 calendar days.\n"
-                    "- **Hybrid Work**: Up to 2 days/week work-from-home permitted after completing probation.\n\n"
-                    "[Source: HR-POL-02_Shore_Working_Hours_and_Overtime.pdf]"
-                )
+        # Travel & Conduct
+        if any(w in user_query for w in ["travel", "per diem", "expense", "harassment", "whistleblow", "hotel"]):
+            return (
+                "According to HR-POL-03 Code of Conduct & Travel Expenses:\n"
+                "- **Per Diem**: Domestic business meal cap is **GBP 45/day**; International cap is **USD 75/day** (itemized receipts mandatory, alcohol excluded).\n"
+                "- **Hotel Caps**: GBP 140/night regional; GBP 200/night for Tier-1 maritime hubs (London, Singapore, Rotterdam, Tokyo, New York).\n"
+                "- **Whistleblowing**: Confidential reports can be sent to `whistleblower@ocean-maritime.corp`.\n\n"
+                "[Source: HR-POL-03_Code_of_Conduct_and_Travel_Expenses.pdf]"
+            )
 
-            if any(w in prompt_lower for w in ["travel", "per diem", "expense", "harassment", "whistleblow", "hotel"]):
-                return (
-                    "According to HR-POL-03 Code of Conduct & Travel Expenses:\n"
-                    "- **Per Diem**: Domestic business meal cap is **GBP 45/day**; International cap is **USD 75/day** (itemized receipts mandatory, alcohol excluded).\n"
-                    "- **Hotel Caps**: GBP 140/night regional; GBP 200/night for Tier-1 maritime hubs (London, Singapore, Rotterdam, Tokyo, New York).\n"
-                    "- **Whistleblowing**: Confidential reports can be sent to whistleblower@ocean-maritime.corp.\n\n"
-                    "[Source: HR-POL-03_Code_of_Conduct_and_Travel_Expenses.pdf]"
-                )
-
-            if any(w in prompt_lower for w in ["price", "cylinder", "liner", "injector", "part", "catalogue", "discount", "tariff", "spares"]):
-                return (
-                    "According to Fleet Technical Spares Documentation:\n"
-                    "- **MAN-CL-50442 (Cylinder Liner 500mm Bore)**: OEM MAN Energy Solutions, Unit Price **$12,500.00 USD**, Lead time 21 days (In Stock: Rotterdam).\n"
-                    "- **MAN-FI-88219 (Fuel Injector Nozzle)**: OEM MAN Energy Solutions, Unit Price **$840.00 USD**, Lead time 7 days (In Stock: Singapore).\n"
-                    "- **AL-TB-90114 (Turbocharger Bearing Kit)**: OEM Alfa Laval Nordic, Unit Price **$4,200.00 USD**.\n"
-                    "- **Volume Discounts**: 5% for orders over $10,000; 10% for orders over $25,000.\n"
-                    "- **Customs & Delivery**: 0% transit VAT in Rotterdam bonded stores; $350 daylight launch barge delivery to anchorage.\n\n"
-                    "[Source: ship_spares_catalogue.csv & SUP-GUIDE-01]"
-                )
+        # Spare parts & Catalogue
+        if any(w in user_query for w in ["price", "cylinder", "liner", "injector", "part", "catalogue", "discount", "tariff", "spares"]):
+            return (
+                "According to Fleet Technical Spares Documentation:\n"
+                "- **MAN-CL-50442 (Cylinder Liner 500mm Bore)**: OEM MAN Energy Solutions, Unit Price **$12,500.00 USD**, Lead time 21 days (In Stock: Rotterdam).\n"
+                "- **MAN-FI-88219 (Fuel Injector Nozzle)**: OEM MAN Energy Solutions, Unit Price **$840.00 USD**, Lead time 7 days (In Stock: Singapore).\n"
+                "- **AL-TB-90114 (Turbocharger Bearing Kit)**: OEM Alfa Laval Nordic, Unit Price **$4,200.00 USD**.\n"
+                "- **Volume Discounts**: 5% for orders over $10,000; 10% for orders over $25,000.\n"
+                "- **Customs & Delivery**: 0% transit VAT in Rotterdam bonded stores; $350 daylight launch barge delivery to anchorage.\n\n"
+                "[Source: ship_spares_catalogue.csv & SUP-GUIDE-01]"
+            )
 
         return "I am ready to assist you. Please ask a specific question regarding policies, entitlements, working hours, expenses, or spare parts."
 
@@ -468,3 +450,4 @@ class LLMClient:
 
 
 llm = LLMClient()
+
