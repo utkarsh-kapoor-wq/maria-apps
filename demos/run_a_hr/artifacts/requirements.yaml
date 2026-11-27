@@ -1,0 +1,26 @@
+scope: Answer shore-based personnel inquiries regarding corporate HR policies, leave
+  entitlements, working hours, and conduct regulations.
+audience: Shore-based office, technical, and port agency administrative staff
+tone: formal
+language: English
+must_answer_topics:
+- annual leave entitlement and service accrual
+- sickness reporting and medical certificate rules
+- compassionate, parental, and maternity leave
+- standard shore working hours and overtime rates
+- code of conduct, harassment reporting, and business travel allowances
+must_refuse_topics:
+- offshore vessel crew and seafarer MLC contracts
+- executive remuneration and confidential salary bands
+- annual corporate bonus multiplier formulas
+- collective bargaining and trade union negotiations
+edge_cases:
+- annual leave carryover cutoff dates
+- time off in lieu (TOIL) expiration limits
+- international vs domestic business travel per diem caps
+tools_needed:
+- current_date
+doc_summary:
+- 'HR-POL-01: leave, sickness, parental, and absence rules'
+- 'HR-POL-02: working hours, core hours, hybrid work, and overtime rates'
+- 'HR-POL-03: code of conduct, anti-bribery, whistleblowing, and travel expense caps'

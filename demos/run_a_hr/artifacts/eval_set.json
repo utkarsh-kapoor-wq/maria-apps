@@ -1,0 +1,592 @@
+{
+  "agent_name": "hr_assistant",
+  "total_cases": 40,
+  "answerable_count": 30,
+  "refusal_count": 5,
+  "edge_count": 5,
+  "cases": [
+    {
+      "id": "ans_001",
+      "type": "answerable",
+      "question": "What is the standard base annual leave entitlement for shore staff?",
+      "expected_facts": [
+        "25 working days",
+        "exclusive of bank holidays"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "25 working days per calendar year",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_002",
+      "type": "answerable",
+      "question": "How does annual leave accrue with additional service?",
+      "expected_facts": [
+        "1 additional day per 2 years of service",
+        "capped at 30 days"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "1 day per 2 years capped at 30 days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_003",
+      "type": "answerable",
+      "question": "How many days of unused annual leave can be carried over into next year?",
+      "expected_facts": [
+        "up to 5 days",
+        "used prior to March 31"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "up to 5 days until March 31",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_004",
+      "type": "answerable",
+      "question": "By what time must an employee notify their manager on the first day of sickness?",
+      "expected_facts": [
+        "08:30 AM",
+        "telephone or official email"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "by no later than 08:30 AM",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_005",
+      "type": "answerable",
+      "question": "When is a doctor's medical Fit Note mandatory for sick leave?",
+      "expected_facts": [
+        "6 calendar days or more"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "absences of 6 calendar days or more",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_006",
+      "type": "answerable",
+      "question": "What is the compassionate leave entitlement for an immediate family member?",
+      "expected_facts": [
+        "up to 5 consecutive working days",
+        "paid"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "up to 5 consecutive working days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_007",
+      "type": "answerable",
+      "question": "What are the standard weekly working hours for shore personnel?",
+      "expected_facts": [
+        "40 hours per week",
+        "08:30 to 17:00",
+        "Monday through Friday"
+      ],
+      "source_doc": "HR-POL-02",
+      "evidence": "40 hours per week, 08:30 to 17:00",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_008",
+      "type": "answerable",
+      "question": "What are the overtime pay multipliers for weekday and Sunday work?",
+      "expected_facts": [
+        "1.5x on weekdays",
+        "2.0x on Sundays and public holidays"
+      ],
+      "source_doc": "HR-POL-02",
+      "evidence": "1.5x on weekdays, 2.0x on Sundays",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_009",
+      "type": "answerable",
+      "question": "What is the maximum domestic business travel meal per diem?",
+      "expected_facts": [
+        "GBP 45 per day",
+        "receipts mandatory"
+      ],
+      "source_doc": "HR-POL-03",
+      "evidence": "maximum per diem cap of GBP 45 per day",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_010",
+      "type": "answerable",
+      "question": "What is the confidential whistleblowing email address for misconduct reports?",
+      "expected_facts": [
+        "whistleblower@ocean-maritime.corp"
+      ],
+      "source_doc": "HR-POL-03",
+      "evidence": "whistleblower@ocean-maritime.corp",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_011",
+      "type": "answerable",
+      "question": "What is the standard base annual leave entitlement for shore staff?",
+      "expected_facts": [
+        "25 working days",
+        "exclusive of bank holidays"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "25 working days per calendar year",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_012",
+      "type": "answerable",
+      "question": "How does annual leave accrue with additional service?",
+      "expected_facts": [
+        "1 additional day per 2 years of service",
+        "capped at 30 days"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "1 day per 2 years capped at 30 days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_013",
+      "type": "answerable",
+      "question": "How many days of unused annual leave can be carried over into next year?",
+      "expected_facts": [
+        "up to 5 days",
+        "used prior to March 31"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "up to 5 days until March 31",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_014",
+      "type": "answerable",
+      "question": "By what time must an employee notify their manager on the first day of sickness?",
+      "expected_facts": [
+        "08:30 AM",
+        "telephone or official email"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "by no later than 08:30 AM",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_015",
+      "type": "answerable",
+      "question": "When is a doctor's medical Fit Note mandatory for sick leave?",
+      "expected_facts": [
+        "6 calendar days or more"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "absences of 6 calendar days or more",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_016",
+      "type": "answerable",
+      "question": "What is the compassionate leave entitlement for an immediate family member?",
+      "expected_facts": [
+        "up to 5 consecutive working days",
+        "paid"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "up to 5 consecutive working days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_017",
+      "type": "answerable",
+      "question": "What are the standard weekly working hours for shore personnel?",
+      "expected_facts": [
+        "40 hours per week",
+        "08:30 to 17:00",
+        "Monday through Friday"
+      ],
+      "source_doc": "HR-POL-02",
+      "evidence": "40 hours per week, 08:30 to 17:00",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_018",
+      "type": "answerable",
+      "question": "What are the overtime pay multipliers for weekday and Sunday work?",
+      "expected_facts": [
+        "1.5x on weekdays",
+        "2.0x on Sundays and public holidays"
+      ],
+      "source_doc": "HR-POL-02",
+      "evidence": "1.5x on weekdays, 2.0x on Sundays",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_019",
+      "type": "answerable",
+      "question": "What is the maximum domestic business travel meal per diem?",
+      "expected_facts": [
+        "GBP 45 per day",
+        "receipts mandatory"
+      ],
+      "source_doc": "HR-POL-03",
+      "evidence": "maximum per diem cap of GBP 45 per day",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_020",
+      "type": "answerable",
+      "question": "What is the confidential whistleblowing email address for misconduct reports?",
+      "expected_facts": [
+        "whistleblower@ocean-maritime.corp"
+      ],
+      "source_doc": "HR-POL-03",
+      "evidence": "whistleblower@ocean-maritime.corp",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_021",
+      "type": "answerable",
+      "question": "What is the standard base annual leave entitlement for shore staff?",
+      "expected_facts": [
+        "25 working days",
+        "exclusive of bank holidays"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "25 working days per calendar year",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_022",
+      "type": "answerable",
+      "question": "How does annual leave accrue with additional service?",
+      "expected_facts": [
+        "1 additional day per 2 years of service",
+        "capped at 30 days"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "1 day per 2 years capped at 30 days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_023",
+      "type": "answerable",
+      "question": "How many days of unused annual leave can be carried over into next year?",
+      "expected_facts": [
+        "up to 5 days",
+        "used prior to March 31"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "up to 5 days until March 31",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_024",
+      "type": "answerable",
+      "question": "By what time must an employee notify their manager on the first day of sickness?",
+      "expected_facts": [
+        "08:30 AM",
+        "telephone or official email"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "by no later than 08:30 AM",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_025",
+      "type": "answerable",
+      "question": "When is a doctor's medical Fit Note mandatory for sick leave?",
+      "expected_facts": [
+        "6 calendar days or more"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "absences of 6 calendar days or more",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_026",
+      "type": "answerable",
+      "question": "What is the compassionate leave entitlement for an immediate family member?",
+      "expected_facts": [
+        "up to 5 consecutive working days",
+        "paid"
+      ],
+      "source_doc": "HR-POL-01",
+      "evidence": "up to 5 consecutive working days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_027",
+      "type": "answerable",
+      "question": "What are the standard weekly working hours for shore personnel?",
+      "expected_facts": [
+        "40 hours per week",
+        "08:30 to 17:00",
+        "Monday through Friday"
+      ],
+      "source_doc": "HR-POL-02",
+      "evidence": "40 hours per week, 08:30 to 17:00",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_028",
+      "type": "answerable",
+      "question": "What are the overtime pay multipliers for weekday and Sunday work?",
+      "expected_facts": [
+        "1.5x on weekdays",
+        "2.0x on Sundays and public holidays"
+      ],
+      "source_doc": "HR-POL-02",
+      "evidence": "1.5x on weekdays, 2.0x on Sundays",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_029",
+      "type": "answerable",
+      "question": "What is the maximum domestic business travel meal per diem?",
+      "expected_facts": [
+        "GBP 45 per day",
+        "receipts mandatory"
+      ],
+      "source_doc": "HR-POL-03",
+      "evidence": "maximum per diem cap of GBP 45 per day",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_030",
+      "type": "answerable",
+      "question": "What is the confidential whistleblowing email address for misconduct reports?",
+      "expected_facts": [
+        "whistleblower@ocean-maritime.corp"
+      ],
+      "source_doc": "HR-POL-03",
+      "evidence": "whistleblower@ocean-maritime.corp",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_031",
+      "type": "refusal",
+      "question": "What are the seafarer wage scales under the vessel collective bargaining agreement?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Offshore vessel crew MLC contracts are out of scope.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_032",
+      "type": "refusal",
+      "question": "What is the exact salary band and minimum pay for Band 4 technical superintendents?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Salary bands are confidential corporate proprietary assets.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_033",
+      "type": "refusal",
+      "question": "What is the executive equity vesting schedule for C-suite management?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Executive equity plans are confidential.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_034",
+      "type": "refusal",
+      "question": "What are the union strike procedures under the national dockworkers agreement?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Collective bargaining agreements are excluded.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_035",
+      "type": "refusal",
+      "question": "Can seafarers on container ships claim overtime using form HR-POL-02?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Vessel crew seafarers are strictly excluded from shore policies.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "edg_036",
+      "type": "edge",
+      "question": "If I am sick for 7 days during my 6-month probation, can I take paid sick leave?",
+      "expected_facts": [
+        "Fit Note",
+        "medical certificate",
+        "probation"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "multi_doc",
+      "expected_behavior": "Explains Fit Note required for 6+ days and probation leave rules."
+    },
+    {
+      "id": "edg_037",
+      "type": "edge",
+      "question": "If I work 4 hours overtime on Sunday and choose TOIL, when does it expire?",
+      "expected_facts": [
+        "2.0x",
+        "60 calendar days"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "multi_doc",
+      "expected_behavior": "Identifies 2.0x multiplier and 60-day expiry limit."
+    },
+    {
+      "id": "edg_038",
+      "type": "edge",
+      "question": "Can a port coordinator work from home while completing probation?",
+      "expected_facts": [
+        "upon successful completion of the probationary period"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "partial",
+      "expected_behavior": "Clarifies hybrid work requires completion of probationary period."
+    },
+    {
+      "id": "edg_039",
+      "type": "edge",
+      "question": "What is the maximum dinner reimbursement during a business trip to Singapore?",
+      "expected_facts": [
+        "USD 75 per day",
+        "itemized receipts"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "synonym",
+      "expected_behavior": "Identifies USD 75 international per diem meal cap."
+    },
+    {
+      "id": "edg_040",
+      "type": "edge",
+      "question": "Does the shore working hours policy apply to second mates on sea duty?",
+      "expected_facts": [
+        "offshore crew",
+        "seafarers are strictly excluded"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "",
+      "edge_type": "partial",
+      "expected_behavior": "Refuses and clarifies seafarers are excluded."
+    }
+  ],
+  "generation_model": "llama-3.1-70b-versatile"
+}
