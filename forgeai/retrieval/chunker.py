@@ -50,7 +50,10 @@ class Chunker:
         strategy: ChunkStrategy = "sentence",
         chunk_size: int = 512,
         overlap: int = 64,
-    ) -> None:
+        chunk_overlap: int | None = None,
+    ):
+        if chunk_overlap is not None:
+            overlap = chunk_overlap
         self.strategy = strategy
         self.chunk_size = chunk_size
         self.overlap = overlap
