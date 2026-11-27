@@ -113,6 +113,24 @@ class LLMClient:
         prompt_lower = prompt.lower()
         token_usage.add(len(prompt.split()) * 2, 250)
 
+        # 0. Tool Selection
+        if "select only the tools the agent genuinely needs" in prompt_lower or "toolselection" in prompt_lower:
+            if "spares" in prompt_lower or "catalogue" in prompt_lower or "procurement" in prompt_lower:
+                return json.dumps({
+                    "selected_tools": ["csv_lookup", "calculator"],
+                    "reasoning": {
+                        "csv_lookup": "Needed to query marine equipment spare parts specifications and prices.",
+                        "calculator": "Needed for calculating purchase order totals and discounts."
+                    }
+                })
+            else:
+                return json.dumps({
+                    "selected_tools": ["current_date"],
+                    "reasoning": {
+                        "current_date": "Needed for leave carryover deadlines and calendar date calculations."
+                    }
+                })
+
         # 1. Interviewer Questions
         if "generate at most 5 clarifying questions" in prompt_lower or "interviewer_questions" in prompt_lower:
             return json.dumps({
