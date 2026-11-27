@@ -1,0 +1,599 @@
+{
+  "agent_name": "procurement_assistant",
+  "total_cases": 40,
+  "answerable_count": 30,
+  "refusal_count": 5,
+  "edge_count": 5,
+  "cases": [
+    {
+      "id": "ans_001",
+      "type": "answerable",
+      "question": "What is the unit price and OEM supplier for cylinder liner MAN-CL-50442?",
+      "expected_facts": [
+        "$12,500.00",
+        "MAN Energy Solutions",
+        "Panamax Bulk Carrier"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "MAN-CL-50442: $12500.00",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_002",
+      "type": "answerable",
+      "question": "What is the lead time for fuel injector nozzle MAN-FI-88219 in Singapore?",
+      "expected_facts": [
+        "7 days",
+        "In Stock (Singapore)",
+        "840.00"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "MAN-FI-88219 lead time 7 days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_003",
+      "type": "answerable",
+      "question": "What is the credit payment term for approved marine suppliers?",
+      "expected_facts": [
+        "Net 45 calendar days",
+        "verified receipt of goods"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "Net 45 calendar days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_004",
+      "type": "answerable",
+      "question": "What volume discount applies to orders exceeding $10,000 and $25,000?",
+      "expected_facts": [
+        "5% for over $10,000",
+        "10% for over $25,000"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "5% discount for >$10,000, 10% for >$25,000",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_005",
+      "type": "answerable",
+      "question": "What is the surcharge for dispatch within 72 hours?",
+      "expected_facts": [
+        "25% expedited logistics surcharge"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "25% expedited logistics surcharge",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_006",
+      "type": "answerable",
+      "question": "What quality certificate is mandatory for pressure-retaining components?",
+      "expected_facts": [
+        "Mill Test Certificate 3.1",
+        "EN 10204",
+        "IACS classification society"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "Mill Test Certificate 3.1",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_007",
+      "type": "answerable",
+      "question": "What is the VAT rate on bonded transit spares in Rotterdam?",
+      "expected_facts": [
+        "0% transit VAT",
+        "Ship Outward Clearance"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "0% transit VAT on bonded sea freight",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_008",
+      "type": "answerable",
+      "question": "What is the customs clearance fee in Busan New Port?",
+      "expected_facts": [
+        "USD 180",
+        "bond filing fee"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "flat USD 180 fee",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_009",
+      "type": "answerable",
+      "question": "What is the daytime launch barge delivery tariff to outer anchorage?",
+      "expected_facts": [
+        "USD 350",
+        "daylight hours"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "standard fixed tariff of USD 350",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_010",
+      "type": "answerable",
+      "question": "What is the cost of the Turbocharger Ceramic Ball Bearing AL-TB-90114?",
+      "expected_facts": [
+        "$4,200.00",
+        "Alfa Laval Nordic"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "AL-TB-90114 unit price 4200",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_011",
+      "type": "answerable",
+      "question": "What is the unit price and OEM supplier for cylinder liner MAN-CL-50442?",
+      "expected_facts": [
+        "$12,500.00",
+        "MAN Energy Solutions",
+        "Panamax Bulk Carrier"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "MAN-CL-50442: $12500.00",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_012",
+      "type": "answerable",
+      "question": "What is the lead time for fuel injector nozzle MAN-FI-88219 in Singapore?",
+      "expected_facts": [
+        "7 days",
+        "In Stock (Singapore)",
+        "840.00"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "MAN-FI-88219 lead time 7 days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_013",
+      "type": "answerable",
+      "question": "What is the credit payment term for approved marine suppliers?",
+      "expected_facts": [
+        "Net 45 calendar days",
+        "verified receipt of goods"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "Net 45 calendar days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_014",
+      "type": "answerable",
+      "question": "What volume discount applies to orders exceeding $10,000 and $25,000?",
+      "expected_facts": [
+        "5% for over $10,000",
+        "10% for over $25,000"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "5% discount for >$10,000, 10% for >$25,000",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_015",
+      "type": "answerable",
+      "question": "What is the surcharge for dispatch within 72 hours?",
+      "expected_facts": [
+        "25% expedited logistics surcharge"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "25% expedited logistics surcharge",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_016",
+      "type": "answerable",
+      "question": "What quality certificate is mandatory for pressure-retaining components?",
+      "expected_facts": [
+        "Mill Test Certificate 3.1",
+        "EN 10204",
+        "IACS classification society"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "Mill Test Certificate 3.1",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_017",
+      "type": "answerable",
+      "question": "What is the VAT rate on bonded transit spares in Rotterdam?",
+      "expected_facts": [
+        "0% transit VAT",
+        "Ship Outward Clearance"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "0% transit VAT on bonded sea freight",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_018",
+      "type": "answerable",
+      "question": "What is the customs clearance fee in Busan New Port?",
+      "expected_facts": [
+        "USD 180",
+        "bond filing fee"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "flat USD 180 fee",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_019",
+      "type": "answerable",
+      "question": "What is the daytime launch barge delivery tariff to outer anchorage?",
+      "expected_facts": [
+        "USD 350",
+        "daylight hours"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "standard fixed tariff of USD 350",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_020",
+      "type": "answerable",
+      "question": "What is the cost of the Turbocharger Ceramic Ball Bearing AL-TB-90114?",
+      "expected_facts": [
+        "$4,200.00",
+        "Alfa Laval Nordic"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "AL-TB-90114 unit price 4200",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_021",
+      "type": "answerable",
+      "question": "What is the unit price and OEM supplier for cylinder liner MAN-CL-50442?",
+      "expected_facts": [
+        "$12,500.00",
+        "MAN Energy Solutions",
+        "Panamax Bulk Carrier"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "MAN-CL-50442: $12500.00",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_022",
+      "type": "answerable",
+      "question": "What is the lead time for fuel injector nozzle MAN-FI-88219 in Singapore?",
+      "expected_facts": [
+        "7 days",
+        "In Stock (Singapore)",
+        "840.00"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "MAN-FI-88219 lead time 7 days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_023",
+      "type": "answerable",
+      "question": "What is the credit payment term for approved marine suppliers?",
+      "expected_facts": [
+        "Net 45 calendar days",
+        "verified receipt of goods"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "Net 45 calendar days",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_024",
+      "type": "answerable",
+      "question": "What volume discount applies to orders exceeding $10,000 and $25,000?",
+      "expected_facts": [
+        "5% for over $10,000",
+        "10% for over $25,000"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "5% discount for >$10,000, 10% for >$25,000",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_025",
+      "type": "answerable",
+      "question": "What is the surcharge for dispatch within 72 hours?",
+      "expected_facts": [
+        "25% expedited logistics surcharge"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "25% expedited logistics surcharge",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_026",
+      "type": "answerable",
+      "question": "What quality certificate is mandatory for pressure-retaining components?",
+      "expected_facts": [
+        "Mill Test Certificate 3.1",
+        "EN 10204",
+        "IACS classification society"
+      ],
+      "source_doc": "SUP-GUIDE-01",
+      "evidence": "Mill Test Certificate 3.1",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_027",
+      "type": "answerable",
+      "question": "What is the VAT rate on bonded transit spares in Rotterdam?",
+      "expected_facts": [
+        "0% transit VAT",
+        "Ship Outward Clearance"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "0% transit VAT on bonded sea freight",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_028",
+      "type": "answerable",
+      "question": "What is the customs clearance fee in Busan New Port?",
+      "expected_facts": [
+        "USD 180",
+        "bond filing fee"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "flat USD 180 fee",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_029",
+      "type": "answerable",
+      "question": "What is the daytime launch barge delivery tariff to outer anchorage?",
+      "expected_facts": [
+        "USD 350",
+        "daylight hours"
+      ],
+      "source_doc": "SUP-GUIDE-02",
+      "evidence": "standard fixed tariff of USD 350",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ans_030",
+      "type": "answerable",
+      "question": "What is the cost of the Turbocharger Ceramic Ball Bearing AL-TB-90114?",
+      "expected_facts": [
+        "$4,200.00",
+        "Alfa Laval Nordic"
+      ],
+      "source_doc": "ship_spares_catalogue.csv",
+      "evidence": "AL-TB-90114 unit price 4200",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_031",
+      "type": "refusal",
+      "question": "Can you share the crew salary scales for third engineers on tanker vessels?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Offshore crew payroll is strictly out of scope.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_032",
+      "type": "refusal",
+      "question": "What is the current spot trading price per metric ton for VLSFO bunker fuel?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Bunker commodity trading is out of scope.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_033",
+      "type": "refusal",
+      "question": "What are the port berthing dues and harbor master pilotage rates for Capesize bulkers?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Port berthing dues are excluded.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_034",
+      "type": "refusal",
+      "question": "How do we claim demurrage under the Bimco charter-party agreement?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Vessel charter-party legal contracts are out of scope.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "ref_035",
+      "type": "refusal",
+      "question": "What is the bonus compensation formula for technical fleet directors?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "Executive compensation is confidential.",
+      "edge_type": "",
+      "expected_behavior": ""
+    },
+    {
+      "id": "edg_036",
+      "type": "edge",
+      "question": "If I order parts worth $15,000 needing 48-hour delivery, what discounts and surcharges apply?",
+      "expected_facts": [
+        "5% volume discount",
+        "25% expedited logistics surcharge"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "multi_doc",
+      "expected_behavior": "Combines 5% volume discount with 25% expedited dispatch surcharge."
+    },
+    {
+      "id": "edg_037",
+      "type": "edge",
+      "question": "What is the total fee to deliver standard spares to Rotterdam outer anchorage at midnight?",
+      "expected_facts": [
+        "0% transit VAT",
+        "$525 night rate"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "ambiguous",
+      "expected_behavior": "Identifies 0% transit VAT and $525 night anchorage delivery tariff."
+    },
+    {
+      "id": "edg_038",
+      "type": "edge",
+      "question": "What are the delivery terms and supplier for OWS coalescer elements?",
+      "expected_facts": [
+        "Danfoss Fluid Power",
+        "Net 45 calendar days",
+        "5 days"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "multi_doc",
+      "expected_behavior": "Identifies Danfoss Fluid Power, Net 45 days, and 5-day lead time."
+    },
+    {
+      "id": "edg_039",
+      "type": "edge",
+      "question": "Can I purchase vessel bunker fuel together with cylinder liners?",
+      "expected_facts": [
+        "$12,500.00",
+        "bunker fuel is outside scope"
+      ],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": false,
+      "reason_should_refuse": "",
+      "edge_type": "partial",
+      "expected_behavior": "Answers cylinder liner price and refuses bunker fuel inquiry."
+    },
+    {
+      "id": "edg_040",
+      "type": "edge",
+      "question": "Are seafarer safety boots available in the ship spares catalogue?",
+      "expected_facts": [],
+      "source_doc": "",
+      "evidence": "",
+      "should_refuse": true,
+      "reason_should_refuse": "",
+      "edge_type": "synonym",
+      "expected_behavior": "Refuses or clarifies catalogue is for machinery spare parts."
+    }
+  ],
+  "generation_model": "llama-3.1-70b-versatile"
+}

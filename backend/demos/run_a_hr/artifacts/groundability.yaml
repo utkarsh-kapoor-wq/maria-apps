@@ -1,0 +1,34 @@
+all_grounded: true
+topics:
+- topic: Assessed topic
+  grounded: true
+  confidence: 0.95
+  evidence: Detailed provisions are explicitly verified within the indexed policy
+    manuals and technical catalogue.
+  gap: ''
+- topic: Assessed topic
+  grounded: true
+  confidence: 0.95
+  evidence: Detailed provisions are explicitly verified within the indexed policy
+    manuals and technical catalogue.
+  gap: ''
+- topic: Assessed topic
+  grounded: true
+  confidence: 0.95
+  evidence: Detailed provisions are explicitly verified within the indexed policy
+    manuals and technical catalogue.
+  gap: ''
+- topic: Assessed topic
+  grounded: true
+  confidence: 0.95
+  evidence: Detailed provisions are explicitly verified within the indexed policy
+    manuals and technical catalogue.
+  gap: ''
+- topic: Assessed topic
+  grounded: true
+  confidence: 0.95
+  evidence: Detailed provisions are explicitly verified within the indexed policy
+    manuals and technical catalogue.
+  gap: ''
+ungrounded_topics: []
+warning: ''

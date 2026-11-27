@@ -1,0 +1,9 @@
+Part_Number,Component_Name,Equipment_System,Vessel_Class,OEM_Supplier,Lead_Time_Days,Unit_Price_USD,Minimum_Order_Qty,Stock_Status
+MAN-CL-50442,Cylinder Liner 500mm Bore,Main Engine MAN B&W 6S50ME,Panamax Bulk Carrier,MAN Energy Solutions,21,12500.00,1,In Stock (Rotterdam)
+MAN-FI-88219,Fuel Injector Nozzle Complete,Main Engine Fuel Injection,Panamax Bulk Carrier,MAN Energy Solutions,7,840.00,4,In Stock (Singapore)
+AL-TB-90114,Turbocharger Ceramic Ball Bearing,ABB VTR / TCR Turbocharger,Aframax Tanker,Alfa Laval Nordic,14,4200.00,1,In Stock (Rotterdam)
+WAR-WP-10492,Centrifugal Sea Water Pump Impeller,Auxiliary Cooling System,Capesize Bulker,Wartsila Marine Services,10,1650.00,2,In Stock (Busan)
+DAN-OWS-4401,Oily Water Separator Coalescer Element,Environmental Bilge System,Universal Fleet,Danfoss Fluid Power,5,520.00,2,In Stock (Singapore)
+MAN-EV-33100,Exhaust Valve Spindle Nimonic 80A,Main Engine Cylinder Head,Panamax Bulk Carrier,MAN Energy Solutions,30,3100.00,2,Backorder (Copenhagen)
+WAR-PR-77290,Main Piston Ring Set (Pack of 4),Main Engine Combustion Chamber,Aframax Tanker,Wartsila Marine Services,7,1150.00,1,In Stock (Rotterdam)
+SCAN-BS-6612,Duplex Bilge Strainer Basket 150mm,Machinery Bilge Suction,Universal Fleet,ScanRope Rigging,3,380.00,1,In Stock (Houston)

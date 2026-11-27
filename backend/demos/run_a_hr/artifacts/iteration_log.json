@@ -1,0 +1,20 @@
+[
+  {
+    "iteration": 1,
+    "stage": "optimizer.wrong_refusal",
+    "timestamp": "2026-11-27T18:57:10.001207",
+    "change": "Tightened refusal: explicitly named 3 off-limits topics",
+    "reason": "Agent was answering questions it should refuse.",
+    "failures_addressed": [
+      "ref_031",
+      "ref_032",
+      "ref_033",
+      "ref_034",
+      "ref_035",
+      "edg_040"
+    ],
+    "score_before": 0.85,
+    "score_after": null,
+    "details": {}
+  }
+]
