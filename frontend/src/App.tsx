@@ -1,18 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Bot, 
-  Send, 
-  Sparkles, 
-  CheckCircle2, 
+  ArrowUpRight, 
   RotateCcw, 
+  Terminal, 
+  Check, 
+  SlidersHorizontal, 
+  Shield, 
   FileText, 
-  Sliders, 
-  ShieldCheck, 
-  BarChart3, 
-  Wrench, 
-  ExternalLink,
-  ChevronRight,
-  Layers
+  MessageSquare,
+  CornerDownLeft
 } from 'lucide-react';
 
 interface Agent {
@@ -51,7 +47,7 @@ export default function App() {
           setMessages([
             {
               role: 'assistant',
-              content: `Hello! I am the **${data.agents[0].title}** generated autonomously by **ForgeAI**.\n\nAsk me any question within my verified scope, or inspect my evaluation scorecards and pipeline artifacts in the tabs above!`,
+              content: `Autonomous agent **${data.agents[0].title}** initialized.\n\nVerified scope: ${data.agents[0].scope}\n\nYou may present inquiries regarding documented policies, entitlements, operational regulations, or spare equipment technical records.`,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             }
           ]);
@@ -61,7 +57,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
   }, [messages]);
 
   const handleSelectAgent = (agent: Agent) => {
@@ -69,7 +65,7 @@ export default function App() {
     setMessages([
       {
         role: 'assistant',
-        content: `Switched to **${agent.title}**.\n\nScope: ${agent.scope}\n\nAsk me anything!`,
+        content: `Target agent switched to **${agent.title}**.\n\nScope: ${agent.scope}\n\nAwaiting prompt.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ]);
@@ -97,7 +93,7 @@ export default function App() {
         ...prev, 
         { 
           role: 'assistant', 
-          content: data.response || "No response received.", 
+          content: data.response || "No response generated.", 
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) 
         }
       ]);
@@ -106,7 +102,7 @@ export default function App() {
         ...prev, 
         { 
           role: 'assistant', 
-          content: "⚠️ Error contacting agent backend. Please check if the backend service is running.", 
+          content: "System connection failure. Verify backend daemon status.", 
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) 
         }
       ]);
@@ -121,48 +117,60 @@ export default function App() {
     setMessages([
       {
         role: 'assistant',
-        content: `Session memory cleared. Ask me any in-scope question!`,
+        content: "Dialogue session reset. Context buffer cleared.",
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ]);
   };
 
   return (
-    <div style={{ display: 'flex', height: '100vh', width: '100vw', overflow: 'hidden' }}>
-      {/* Sidebar */}
+    <div style={{ display: 'flex', height: '100vh', width: '100vw', overflow: 'hidden', backgroundColor: '#000000', color: '#e5e5e5' }}>
+      
+      {/* Sidebar: Monolithic Minimal Pitch Black */}
       <div style={{
-        width: '320px',
-        backgroundColor: '#0f172a',
-        borderRight: '1px solid #1e293b',
+        width: '340px',
+        backgroundColor: '#000000',
+        borderRight: '1px solid #1a1a1a',
         display: 'flex',
         flexDirection: 'column',
-        padding: '24px 16px'
+        padding: '32px 24px'
       }}>
-        {/* Brand */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px', padding: '0 8px' }}>
-          <div style={{
-            background: 'linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%)',
-            padding: '10px',
-            borderRadius: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 12px rgba(56, 189, 248, 0.25)'
+        {/* Monogram & Title */}
+        <div style={{ marginBottom: '40px' }}>
+          <div style={{ 
+            fontFamily: "'Cinzel', serif", 
+            fontSize: '1.15rem', 
+            fontWeight: 700, 
+            letterSpacing: '0.14em', 
+            color: '#d4af37',
+            marginBottom: '4px'
           }}>
-            <Sparkles size={22} color="#ffffff" />
+            FORGE·AI
           </div>
-          <div>
-            <div style={{ fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em', color: '#f8fafc' }}>ForgeAI</div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 500 }}>The Agent That Builds Agents</div>
+          <div style={{ 
+            fontFamily: "'Newsreader', serif", 
+            fontStyle: 'italic', 
+            fontSize: '0.9rem', 
+            color: '#737373' 
+          }}>
+            Autonomous Agent Architect
           </div>
         </div>
 
-        {/* Agent Selector Title */}
-        <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', fontWeight: 700, marginBottom: '12px', padding: '0 8px' }}>
-          Built Autonomous Agents
+        {/* Section Heading */}
+        <div style={{ 
+          fontSize: '0.68rem', 
+          fontFamily: "'Space Grotesk', sans-serif",
+          textTransform: 'uppercase', 
+          letterSpacing: '0.12em', 
+          color: '#525252', 
+          fontWeight: 600, 
+          marginBottom: '16px' 
+        }}>
+          Manufactured Agents
         </div>
 
-        {/* Agents List */}
+        {/* Agent Cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, overflowY: 'auto' }}>
           {agents.map(ag => {
             const isSelected = selectedAgent?.id === ag.id;
@@ -171,171 +179,162 @@ export default function App() {
                 key={ag.id}
                 onClick={() => handleSelectAgent(ag)}
                 style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '12px',
-                  padding: '14px',
-                  borderRadius: '12px',
+                  padding: '18px 16px',
+                  borderRadius: '2px',
                   textAlign: 'left',
-                  backgroundColor: isSelected ? '#1e293b' : 'transparent',
-                  border: isSelected ? '1px solid #38bdf8' : '1px solid transparent',
+                  backgroundColor: isSelected ? '#0a0a0a' : 'transparent',
+                  border: isSelected ? '1px solid #333333' : '1px solid transparent',
+                  borderLeft: isSelected ? '2px solid #d4af37' : '1px solid transparent',
                   cursor: 'pointer',
-                  transition: 'all 0.2s',
-                  color: isSelected ? '#f8fafc' : '#94a3b8',
+                  color: isSelected ? '#ffffff' : '#737373',
+                  transition: 'background-color 0.15s ease'
                 }}
               >
-                <div style={{
-                  padding: '8px',
-                  borderRadius: '8px',
-                  backgroundColor: isSelected ? 'rgba(56, 189, 248, 0.15)' : '#1e293b',
-                  color: isSelected ? '#38bdf8' : '#64748b',
-                  marginTop: '2px'
+                <div style={{ 
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontWeight: 600, 
+                  fontSize: '0.88rem', 
+                  marginBottom: '8px',
+                  color: isSelected ? '#ffffff' : '#a3a3a3'
                 }}>
-                  <Bot size={18} />
+                  {ag.title}
                 </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {ag.title}
-                  </div>
-                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                    <span style={{
-                      fontSize: '0.7rem',
-                      backgroundColor: isSelected ? 'rgba(34, 197, 94, 0.2)' : '#1e293b',
-                      color: '#4ade80',
-                      padding: '2px 6px',
-                      borderRadius: '4px',
-                      fontWeight: 600
-                    }}>
-                      Score {ag.score}
-                    </span>
-                    <span style={{ fontSize: '0.7rem', color: '#64748b' }}>40 Evals</span>
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '0.72rem',
+                    color: isSelected ? '#d4af37' : '#525252'
+                  }}>
+                    EVAL SCORE {ag.score}
+                  </span>
+                  <span style={{ 
+                    fontFamily: "'JetBrains Mono', monospace", 
+                    fontSize: '0.7rem', 
+                    color: '#404040' 
+                  }}>
+                    40 CASES
+                  </span>
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Meta Factory Specs Card */}
+        {/* Bottom Specs Note */}
         <div style={{
-          backgroundColor: '#090d16',
-          border: '1px solid #1e293b',
-          borderRadius: '12px',
-          padding: '14px',
+          borderTop: '1px solid #171717',
+          paddingTop: '20px',
           marginTop: 'auto'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#38bdf8', fontSize: '0.8rem', fontWeight: 600, marginBottom: '6px' }}>
-            <Layers size={16} /> Autonomous Pipeline
+          <div style={{ 
+            fontFamily: "'JetBrains Mono', monospace", 
+            fontSize: '0.7rem', 
+            color: '#737373', 
+            marginBottom: '4px',
+            letterSpacing: '0.04em'
+          }}>
+            VERIFIED ENGINE
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', lineHeight: 1.4 }}>
-            Zero-human intervention factory: intake interview, groundability guard, eval generation, and self-improving critic loop.
+          <div style={{ 
+            fontFamily: "'Newsreader', serif",
+            fontStyle: 'italic', 
+            fontSize: '0.85rem', 
+            color: '#525252', 
+            lineHeight: 1.4 
+          }}>
+            Zero manual crafting. Deterministic grounding & multi-iteration prompt refinement.
           </div>
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: '#0b0f19', height: '100%' }}>
-        {/* Top Navbar */}
+      {/* Main Stage */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: '#000000', height: '100%' }}>
+        
+        {/* Header Bar */}
         <div style={{
-          height: '68px',
-          borderBottom: '1px solid #1e293b',
+          height: '72px',
+          borderBottom: '1px solid #1a1a1a',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '0 28px',
-          backgroundColor: '#0f172a'
+          padding: '0 36px',
+          backgroundColor: '#000000'
         }}>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '1.1rem', color: '#f8fafc' }}>
+            <div style={{ 
+              fontFamily: "'Newsreader', serif", 
+              fontSize: '1.25rem', 
+              fontWeight: 500, 
+              color: '#ffffff',
+              letterSpacing: '-0.01em'
+            }}>
               {selectedAgent?.title || "Agent Runner"}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+            <div style={{ 
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontSize: '0.75rem', 
+              color: '#737373',
+              maxWidth: '550px',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}>
               {selectedAgent?.scope}
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <div style={{ display: 'flex', gap: '6px', backgroundColor: '#090d16', padding: '4px', borderRadius: '10px', border: '1px solid #1e293b' }}>
-            <button
-              onClick={() => setActiveTab('chat')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                backgroundColor: activeTab === 'chat' ? '#1e293b' : 'transparent',
-                color: activeTab === 'chat' ? '#38bdf8' : '#94a3b8'
-              }}
-            >
-              <Bot size={15} /> Chat Runner
-            </button>
-            <button
-              onClick={() => setActiveTab('pipeline')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                backgroundColor: activeTab === 'pipeline' ? '#1e293b' : 'transparent',
-                color: activeTab === 'pipeline' ? '#38bdf8' : '#94a3b8'
-              }}
-            >
-              <Sliders size={15} /> 7 Pipeline Stages
-            </button>
-            <button
-              onClick={() => setActiveTab('evals')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                backgroundColor: activeTab === 'evals' ? '#1e293b' : 'transparent',
-                color: activeTab === 'evals' ? '#38bdf8' : '#94a3b8'
-              }}
-            >
-              <ShieldCheck size={15} /> Evaluation Suite
-            </button>
-            <button
-              onClick={() => setActiveTab('report')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.85rem',
-                backgroundColor: activeTab === 'report' ? '#1e293b' : 'transparent',
-                color: activeTab === 'report' ? '#38bdf8' : '#94a3b8'
-              }}
-            >
-              <FileText size={15} /> Honest Report
-            </button>
+          {/* Minimalist Tab Switcher */}
+          <div style={{ display: 'flex', gap: '2px', border: '1px solid #1f1f1f', borderRadius: '2px', backgroundColor: '#050505' }}>
+            {[
+              { id: 'chat', label: 'Console', icon: MessageSquare },
+              { id: 'pipeline', label: '7 Stages', icon: SlidersHorizontal },
+              { id: 'evals', label: 'Evaluation Suite', icon: Shield },
+              { id: 'report', label: 'Audit Report', icon: FileText },
+            ].map(tab => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as any)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 16px',
+                    borderRadius: '0px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontWeight: 500,
+                    fontSize: '0.78rem',
+                    letterSpacing: '0.02em',
+                    backgroundColor: isActive ? '#141414' : 'transparent',
+                    color: isActive ? '#d4af37' : '#737373',
+                    borderBottom: isActive ? '1px solid #d4af37' : '1px solid transparent',
+                    transition: 'color 0.15s ease'
+                  }}
+                >
+                  <Icon size={13} /> {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Tab 1: Interactive Chat */}
+        {/* Tab 1: Terminal Style Dialogue Runner */}
         {activeTab === 'chat' && (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: 'calc(100% - 68px)', position: 'relative' }}>
-            {/* Messages Scroll Area */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '28px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: 'calc(100% - 72px)' }}>
+            
+            {/* Scrollable Conversation */}
+            <div style={{ 
+              flex: 1, 
+              overflowY: 'auto', 
+              padding: '36px 44px', 
+              display: 'flex', 
+              flexDirection: 'column', 
+              gap: '24px' 
+            }}>
               {messages.map((m, idx) => (
                 <div
                   key={idx}
@@ -343,197 +342,338 @@ export default function App() {
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: m.role === 'user' ? 'flex-end' : 'flex-start',
-                    maxWidth: '85%',
+                    maxWidth: m.role === 'user' ? '70%' : '80%',
                     alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start'
                   }}
                 >
+                  {/* Meta Label */}
                   <div style={{
-                    padding: '14px 18px',
-                    borderRadius: m.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                    backgroundColor: m.role === 'user' ? '#2563eb' : '#1e293b',
-                    color: '#f8fafc',
-                    fontSize: '0.95rem',
-                    lineHeight: 1.6,
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-                    whiteSpace: 'pre-wrap'
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '0.65rem',
+                    color: '#525252',
+                    marginBottom: '6px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em'
+                  }}>
+                    {m.role === 'user' ? 'REQUESTER' : selectedAgent?.title.toUpperCase()} · {m.timestamp}
+                  </div>
+
+                  {/* Body Content */}
+                  <div style={{
+                    padding: '16px 20px',
+                    borderRadius: '2px',
+                    backgroundColor: m.role === 'user' ? '#111111' : '#080808',
+                    border: m.role === 'user' ? '1px solid #262626' : '1px solid #1a1a1a',
+                    borderLeft: m.role === 'assistant' ? '2px solid #d4af37' : '1px solid #262626',
+                    color: m.role === 'user' ? '#f5f5f5' : '#d4d4d4',
+                    fontSize: '0.92rem',
+                    lineHeight: 1.65,
+                    whiteSpace: 'pre-wrap',
+                    fontFamily: m.content.includes("Source:") ? "'Space Grotesk', sans-serif" : "'Space Grotesk', sans-serif"
                   }}>
                     {m.content}
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '4px', padding: '0 4px' }}>
-                    {m.timestamp}
-                  </div>
                 </div>
               ))}
+
               {isLoading && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#38bdf8', fontSize: '0.85rem', padding: '12px' }}>
-                  <Sparkles size={16} className="animate-spin" /> Thinking & querying vector store...
+                <div style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '10px', 
+                  fontFamily: "'JetBrains Mono', monospace", 
+                  color: '#d4af37', 
+                  fontSize: '0.78rem',
+                  padding: '8px 0'
+                }}>
+                  <span>▶</span> Index search & factual synthesis in progress...
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Bar */}
-            <div style={{ padding: '20px 28px', borderTop: '1px solid #1e293b', backgroundColor: '#0f172a' }}>
-              <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '12px' }}>
-                <input
-                  type="text"
-                  value={inputMessage}
-                  onChange={e => setInputMessage(e.target.value)}
-                  placeholder={`Ask ${selectedAgent?.title || 'agent'} anything...`}
-                  disabled={isLoading}
-                  style={{
-                    flex: 1,
-                    backgroundColor: '#090d16',
-                    border: '1px solid #334155',
-                    borderRadius: '10px',
-                    padding: '14px 18px',
-                    color: '#f8fafc',
-                    fontSize: '0.95rem',
-                    outline: 'none',
-                    transition: 'border 0.2s'
-                  }}
-                />
+            {/* Input Dock */}
+            <div style={{ 
+              padding: '24px 44px', 
+              borderTop: '1px solid #171717', 
+              backgroundColor: '#000000' 
+            }}>
+              <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                <div style={{
+                  flex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  backgroundColor: '#080808',
+                  border: '1px solid #222222',
+                  borderRadius: '2px',
+                  padding: '0 16px'
+                }}>
+                  <span style={{ 
+                    fontFamily: "'JetBrains Mono', monospace", 
+                    color: '#d4af37', 
+                    fontSize: '0.9rem', 
+                    marginRight: '12px' 
+                  }}>
+                    ❯
+                  </span>
+                  <input
+                    type="text"
+                    value={inputMessage}
+                    onChange={e => setInputMessage(e.target.value)}
+                    placeholder={`Query ${selectedAgent?.title || 'agent'} on policies or inventory records...`}
+                    disabled={isLoading}
+                    style={{
+                      flex: 1,
+                      backgroundColor: 'transparent',
+                      border: 'none',
+                      padding: '16px 0',
+                      color: '#ffffff',
+                      fontSize: '0.92rem',
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      outline: 'none'
+                    }}
+                  />
+                </div>
+
                 <button
                   type="submit"
                   disabled={isLoading || !inputMessage.trim()}
                   style={{
-                    backgroundColor: '#2563eb',
-                    border: 'none',
-                    borderRadius: '10px',
-                    padding: '0 20px',
-                    color: '#ffffff',
+                    backgroundColor: '#171717',
+                    border: '1px solid #333333',
+                    borderRadius: '2px',
+                    padding: '16px 24px',
+                    color: '#d4af37',
                     cursor: isLoading || !inputMessage.trim() ? 'not-allowed' : 'pointer',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '8px',
+                    gap: '6px',
+                    fontFamily: "'Space Grotesk', sans-serif",
                     fontWeight: 600,
-                    opacity: isLoading || !inputMessage.trim() ? 0.6 : 1
+                    fontSize: '0.82rem',
+                    letterSpacing: '0.04em',
+                    opacity: isLoading || !inputMessage.trim() ? 0.4 : 1
                   }}
                 >
-                  <Send size={16} /> Send
+                  TRANSMIT <CornerDownLeft size={13} />
                 </button>
+
                 <button
                   type="button"
                   onClick={handleResetChat}
-                  title="Clear conversation"
+                  title="Reset context"
                   style={{
-                    backgroundColor: '#1e293b',
-                    border: '1px solid #334155',
-                    borderRadius: '10px',
-                    padding: '0 14px',
-                    color: '#94a3b8',
+                    backgroundColor: '#080808',
+                    border: '1px solid #222222',
+                    borderRadius: '2px',
+                    padding: '16px',
+                    color: '#737373',
                     cursor: 'pointer'
                   }}
                 >
-                  <RotateCcw size={16} />
+                  <RotateCcw size={15} />
                 </button>
               </form>
             </div>
           </div>
         )}
 
-        {/* Tab 2: 7 Pipeline Stages */}
+        {/* Tab 2: 7 Stages Editorial Overview */}
         {activeTab === 'pipeline' && (
-          <div style={{ flex: 1, overflowY: 'auto', padding: '32px' }}>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#f8fafc' }}>
-              ForgeAI Autonomous Agent Factory Lifecycle
+          <div style={{ flex: 1, overflowY: 'auto', padding: '44px' }}>
+            <div style={{ 
+              fontFamily: "'Cinzel', serif", 
+              fontSize: '0.85rem', 
+              color: '#d4af37', 
+              letterSpacing: '0.12em',
+              marginBottom: '6px'
+            }}>
+              FACTORY BLUEPRINT
+            </div>
+            <h2 style={{ 
+              fontFamily: "'Newsreader', serif", 
+              fontSize: '2rem', 
+              fontWeight: 400, 
+              color: '#ffffff',
+              margin: '0 0 12px 0' 
+            }}>
+              Autonomous Manufacture Pipeline
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '28px' }}>
-              The 7 mandatory core stages that transformed the input brief into this verified agent:
+            <p style={{ 
+              fontFamily: "'Newsreader', serif",
+              fontStyle: 'italic',
+              color: '#737373', 
+              fontSize: '1rem', 
+              marginBottom: '36px' 
+            }}>
+              The seven systematic stages orchestrating unstructured briefs into verified declarative agents:
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', backgroundColor: '#1a1a1a' }}>
               {[
-                { step: "Stage 1", name: "Intake Interviewer", desc: "Analyzed brief & docs, asked 5 clarifying questions, generated requirements.yaml." },
-                { step: "Stage 2", name: "Groundability Guard", desc: "Audited source documents to guarantee factual grounding and block hallucinations." },
-                { step: "Stage 3", name: "Agent Generator", desc: "Formulated system prompt, retrieval config, output contract, and selective tools." },
-                { step: "Stage 4", name: "Eval Generator", desc: "Auto-generated 40 test cases across answerable, refusal, and edge scenarios." },
-                { step: "Stage 5", name: "Automated Judge", desc: "Scored cases using token overlap grounding and LLM judge with bias mitigations." },
-                { step: "Stage 6", name: "Critic–Optimizer Loop", desc: "Classified failure categories and applied targeted patches to prompt/retrieval." },
-                { step: "Stage 7", name: "Honest Reporting", desc: "Assembled scorecard and generated transparent report with failure disclosures." },
+                { stage: "01", name: "Intake Interviewer", role: "Autonomous Requirements Elicitation", desc: "Analyzed brief & documents. Produced structured scope, audience definitions, tone, and must-answer/must-refuse topic constraints." },
+                { stage: "02", name: "Groundability Guard", role: "Proactive Hallucination Prevention", desc: "Audited source documents using cosine vector retrieval. Confirmed factual foundation prior to code synthesis." },
+                { stage: "03", name: "Agent Generator", role: "Declarative Spec Synthesis", desc: "Formulated system prompt, retrieval hyperparameters, output contracts, and disciplined tool attachment." },
+                { stage: "04", name: "Eval Generator", role: "Autonomous Test Suite Engineering", desc: "Auto-generated 40 test cases across answerable questions, negative refusal boundaries, and multi-document edge cases." },
+                { stage: "05", name: "Automated Judge", role: "Mitigated Objective Evaluation", desc: "Evaluated responses with deterministic token-overlap grounding and unbiased judge personas resisting verbosity bias." },
+                { stage: "06", name: "Critic–Optimizer Loop", role: "Targeted Prompt Refinement", desc: "Classified failure diagnostics and patched prompt sections iteratively rather than executing blind full regeneration." },
+                { stage: "07", name: "Honest Reporting", role: "Transparent Audit & Disclosures", desc: "Documented scorecard metrics, per-iteration improvement deltas, and itemized accounts of remaining failure edge cases." },
               ].map((s, idx) => (
                 <div key={idx} style={{
-                  backgroundColor: '#0f172a',
-                  border: '1px solid #1e293b',
-                  borderRadius: '12px',
-                  padding: '20px'
-                }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#38bdf8', marginBottom: '6px' }}>{s.step}</div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc', marginBottom: '8px' }}>{s.name}</div>
-                  <div style={{ fontSize: '0.85rem', color: '#94a3b8', lineHeight: 1.5 }}>{s.desc}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Tab 3: Evaluation Suite */}
-        {activeTab === 'evals' && (
-          <div style={{ flex: 1, overflowY: 'auto', padding: '32px' }}>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#f8fafc' }}>
-              Evaluation Suite ({selectedAgent?.eval_count || 40} Cases)
-            </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '24px' }}>
-              Auto-generated test cases verifying answerability, refusal boundaries, and multi-document reasoning:
-            </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {selectedAgent?.sample_cases?.map((c, i) => (
-                <div key={i} style={{
-                  backgroundColor: '#0f172a',
-                  border: '1px solid #1e293b',
-                  borderRadius: '10px',
-                  padding: '16px',
+                  backgroundColor: '#050505',
+                  padding: '24px 28px',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between'
+                  alignItems: 'baseline',
+                  gap: '32px'
                 }}>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                      <span style={{
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        padding: '2px 8px',
-                        borderRadius: '4px',
-                        backgroundColor: c.type === 'refusal' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(56, 189, 248, 0.2)',
-                        color: c.type === 'refusal' ? '#f87171' : '#38bdf8'
-                      }}>
-                        {c.type.toUpperCase()}
-                      </span>
-                      <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{c.id}</span>
+                  <div style={{ 
+                    fontFamily: "'JetBrains Mono', monospace", 
+                    fontSize: '1.2rem', 
+                    fontWeight: 600, 
+                    color: '#d4af37',
+                    width: '32px'
+                  }}>
+                    {s.stage}
+                  </div>
+                  <div style={{ width: '260px' }}>
+                    <div style={{ 
+                      fontFamily: "'Space Grotesk', sans-serif", 
+                      fontSize: '1rem', 
+                      fontWeight: 600, 
+                      color: '#ffffff' 
+                    }}>
+                      {s.name}
                     </div>
-                    <div style={{ fontSize: '0.95rem', color: '#f8fafc', fontWeight: 500 }}>
-                      {c.question}
+                    <div style={{ 
+                      fontFamily: "'Newsreader', serif",
+                      fontStyle: 'italic', 
+                      fontSize: '0.85rem', 
+                      color: '#737373' 
+                    }}>
+                      {s.role}
                     </div>
                   </div>
-                  <CheckCircle2 size={18} color="#4ade80" />
+                  <div style={{ 
+                    flex: 1, 
+                    fontSize: '0.88rem', 
+                    color: '#a3a3a3', 
+                    lineHeight: 1.5 
+                  }}>
+                    {s.desc}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        {/* Tab 4: Honest Report */}
-        {activeTab === 'report' && (
-          <div style={{ flex: 1, overflowY: 'auto', padding: '32px' }}>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#f8fafc' }}>
-              Honest Quality & Failure Report
-            </h2>
-            <div style={{
-              backgroundColor: '#0f172a',
-              border: '1px solid #1e293b',
-              borderRadius: '12px',
-              padding: '24px',
-              color: '#cbd5e1',
-              lineHeight: 1.6,
-              whiteSpace: 'pre-wrap',
-              fontFamily: 'monospace',
-              fontSize: '0.85rem'
+        {/* Tab 3: Evaluation Suite Minimal Table */}
+        {activeTab === 'evals' && (
+          <div style={{ flex: 1, overflowY: 'auto', padding: '44px' }}>
+            <div style={{ 
+              fontFamily: "'Cinzel', serif", 
+              fontSize: '0.85rem', 
+              color: '#d4af37', 
+              letterSpacing: '0.12em',
+              marginBottom: '6px'
             }}>
-              {selectedAgent?.report || "No report generated yet."}
+              VERIFICATION SET
+            </div>
+            <h2 style={{ 
+              fontFamily: "'Newsreader', serif", 
+              fontSize: '2rem', 
+              fontWeight: 400, 
+              color: '#ffffff',
+              margin: '0 0 12px 0' 
+            }}>
+              Automated Evaluation Cases ({selectedAgent?.eval_count || 40} Cases)
+            </h2>
+            <p style={{ 
+              fontFamily: "'Newsreader', serif", 
+              fontStyle: 'italic',
+              color: '#737373', 
+              fontSize: '1rem', 
+              marginBottom: '32px' 
+            }}>
+              Independently synthesized from source literature to verify grounding and negative boundary enforcement:
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', border: '1px solid #1a1a1a', backgroundColor: '#050505' }}>
+              {selectedAgent?.sample_cases?.map((c, i) => (
+                <div key={i} style={{
+                  padding: '18px 24px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  borderBottom: i < (selectedAgent.sample_cases?.length || 0) - 1 ? '1px solid #141414' : 'none'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                    <span style={{ 
+                      fontFamily: "'JetBrains Mono', monospace", 
+                      fontSize: '0.72rem', 
+                      color: '#525252' 
+                    }}>
+                      {c.id}
+                    </span>
+                    <span style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: '0.68rem',
+                      letterSpacing: '0.06em',
+                      padding: '3px 8px',
+                      borderRadius: '1px',
+                      backgroundColor: c.type === 'refusal' ? '#1c1010' : '#0c1713',
+                      color: c.type === 'refusal' ? '#ef4444' : '#22c55e',
+                      border: c.type === 'refusal' ? '1px solid #331515' : '1px solid #122c1e'
+                    }}>
+                      {c.type.toUpperCase()}
+                    </span>
+                    <span style={{ fontSize: '0.9rem', color: '#e5e5e5' }}>
+                      {c.question}
+                    </span>
+                  </div>
+                  <Check size={16} color="#d4af37" />
+                </div>
+              ))}
             </div>
           </div>
         )}
+
+        {/* Tab 4: Editorial Quality Report */}
+        {activeTab === 'report' && (
+          <div style={{ flex: 1, overflowY: 'auto', padding: '44px' }}>
+            <div style={{ 
+              fontFamily: "'Cinzel', serif", 
+              fontSize: '0.85rem', 
+              color: '#d4af37', 
+              letterSpacing: '0.12em',
+              marginBottom: '6px'
+            }}>
+              AUDIT CERTIFICATION
+            </div>
+            <h2 style={{ 
+              fontFamily: "'Newsreader', serif", 
+              fontSize: '2rem', 
+              fontWeight: 400, 
+              color: '#ffffff',
+              margin: '0 0 12px 0' 
+            }}>
+              Transparent Audit & Quality Report
+            </h2>
+            <div style={{
+              backgroundColor: '#050505',
+              border: '1px solid #1a1a1a',
+              padding: '32px',
+              color: '#b5b5b5',
+              lineHeight: 1.7,
+              whiteSpace: 'pre-wrap',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '0.82rem'
+            }}>
+              {selectedAgent?.report || "No evaluation report found on filesystem."}
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   );
