@@ -1,0 +1,14 @@
+{
+  "name": "forgeai-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ForgeAI Monorepo — The Agent That Builds Agents",
+  "scripts": {
+    "backend:dev": "cd backend && .venv/bin/uvicorn server:app --reload --port 8000",
+    "frontend:dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "test:backend": "cd backend && .venv/bin/pytest tests/unit/ -v",
+    "forge:hr": "cd backend && .venv/bin/python -m forgeai.main --brief demos/run_a_hr/brief.txt --documents demos/run_a_hr/documents/ --output demos/run_a_hr --name hr_assistant --yes",
+    "forge:procurement": "cd backend && .venv/bin/python -m forgeai.main --brief demos/run_b_procurement/brief.txt --documents demos/run_b_procurement/documents/ --output demos/run_b_procurement --name procurement_assistant --yes"
+  }
+}
